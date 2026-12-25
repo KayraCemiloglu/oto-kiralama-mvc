@@ -49,7 +49,7 @@ GO
 CREATE TABLE [dbo].[Adminler] (
     [AdminID] int IDENTITY(1,1) NOT NULL,
     [KullaniciAdi] nvarchar(40)  NOT NULL,
-    [Sifre] nvarchar(40)  NOT NULL
+    [SifreHash] nvarchar(255)  NOT NULL
 );
 GO
 

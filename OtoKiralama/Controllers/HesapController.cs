@@ -1,7 +1,6 @@
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
 using System.Web.Mvc;
+using OtoKiralama.Guvenlik;
 using OtoKiralama.Models;
 
 namespace OtoKiralama.Controllers
@@ -15,28 +14,27 @@ namespace OtoKiralama.Controllers
         [HttpGet]
         public ActionResult AdminGiris()
         {
-            return View(new Admin());
+            return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult AdminGiris(Admin model)
+        public ActionResult AdminGiris(string kullaniciAdi, string sifre)
         {
-            if (string.IsNullOrWhiteSpace(model.KullaniciAdi) || string.IsNullOrWhiteSpace(model.Sifre))
+            ViewBag.KullaniciAdi = kullaniciAdi;
+
+            if (string.IsNullOrWhiteSpace(kullaniciAdi) || string.IsNullOrWhiteSpace(sifre))
             {
                 ModelState.AddModelError("", "Kullanıcı adı ve şifre boş bırakılamaz.");
-                return View(model);
+                return View();
             }
 
+            var admin = db.Adminler.FirstOrDefault(a => a.KullaniciAdi == kullaniciAdi);
 
-            var admin = db.Adminler
-                .Where(a => a.KullaniciAdi == model.KullaniciAdi && a.Sifre == model.Sifre)
-                .FirstOrDefault();
-
-            if (admin == null)
+            if (!SifreYardimcisi.Dogrula(sifre, admin?.SifreHash))
             {
                 ModelState.AddModelError("", "Kullanıcı adı veya şifre hatalı.");
-                return View(model);
+                return View();
             }
 
             Session.Clear();
@@ -65,12 +63,9 @@ namespace OtoKiralama.Controllers
                 return View();
             }
 
-            string hash = SifreyiHashle(sifre);
-            var musteri = db.Musteriler
-                .Where(m => m.Eposta == eposta && m.SifreHash == hash)
-                .FirstOrDefault();
+            var musteri = db.Musteriler.FirstOrDefault(m => m.Eposta == eposta);
 
-            if (musteri == null)
+            if (!SifreYardimcisi.Dogrula(sifre, musteri?.SifreHash))
             {
                 ModelState.AddModelError("", "E-posta veya şifre hatalı.");
                 return View();
@@ -113,7 +108,7 @@ namespace OtoKiralama.Controllers
             if (!ModelState.IsValid)
                 return View(musteri);
 
-            musteri.SifreHash = SifreyiHashle(sifre);
+            musteri.SifreHash = SifreYardimcisi.Hashle(sifre);
             db.Musteriler.Add(musteri);
             db.SaveChanges();
 
@@ -129,19 +124,6 @@ namespace OtoKiralama.Controllers
         {
             Session.Clear();
             return RedirectToAction("Index", "Home");
-        }
-
-
-        private string SifreyiHashle(string sifre)
-        {
-            using (SHA256 sha = SHA256.Create())
-            {
-                byte[] baytlar = sha.ComputeHash(Encoding.UTF8.GetBytes(sifre));
-                StringBuilder sonuc = new StringBuilder();
-                foreach (byte b in baytlar)
-                    sonuc.Append(b.ToString("x2"));
-                return sonuc.ToString();
-            }
         }
     }
 }

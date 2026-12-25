@@ -101,6 +101,8 @@
     <Compile Include="Controllers\KiralamalarController.cs" />
     <Compile Include="Controllers\MusterilerController.cs" />
     <Compile Include="Controllers\PanelController.cs" />
+    <Compile Include="Guvenlik\ResimYardimcisi.cs" />
+    <Compile Include="Guvenlik\SifreYardimcisi.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

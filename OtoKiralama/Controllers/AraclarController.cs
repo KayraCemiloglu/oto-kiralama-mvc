@@ -1,8 +1,8 @@
 using System;
-using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using OtoKiralama.Guvenlik;
 using OtoKiralama.Models;
 
 namespace OtoKiralama.Controllers
@@ -169,14 +169,18 @@ namespace OtoKiralama.Controllers
             if (arac.GunlukUcret < 100)
                 ModelState.AddModelError("GunlukUcret", "Günlük ücret en az 100 TL olmalı.");
 
-            if (resim != null && resim.ContentLength > 0 && !resim.ContentType.StartsWith("image/"))
-                ModelState.AddModelError("ResimYolu", "Sadece resim dosyası yükleyebilirsiniz.");
+            if (resim != null && resim.ContentLength > 0)
+            {
+                string resimHatasi = ResimYardimcisi.Kontrol(resim);
+                if (resimHatasi != null)
+                    ModelState.AddModelError("ResimYolu", resimHatasi);
+            }
         }
 
 
         private string ResimKaydet(HttpPostedFileBase resim)
         {
-            string dosyaAdi = Path.GetFileName(resim.FileName);
+            string dosyaAdi = ResimYardimcisi.YeniDosyaAdi(resim);
             resim.SaveAs(Server.MapPath("~/Content/AracResimleri/" + dosyaAdi));
             return "~/Content/AracResimleri/" + dosyaAdi;
         }

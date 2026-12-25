@@ -42,7 +42,7 @@
         </div>
         <div class="col-md-6 mb-3">
             <label class="form-label">Araç Fotoğrafı (değiştirmeyecekseniz boş bırakın)</label>
-            <input type="file" name="resim" class="form-control" accept="image/*" />
+            <input type="file" name="resim" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
             @Html.ValidationMessageFor(m => m.ResimYolu, "", new { @class = "text-danger" })
             <img src="@Url.Content(Model.ResimYolu ?? "~/Content/AracResimleri/resim-yok.png")" class="mt-2 onizleme" alt="" />
         </div>

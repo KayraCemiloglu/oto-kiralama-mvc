@@ -25,7 +25,7 @@
     </Key>
     <Property Name="AdminID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="KullaniciAdi" Type="nvarchar" Nullable="false" MaxLength="40" />
-    <Property Name="Sifre" Type="nvarchar" Nullable="false" MaxLength="40" />
+    <Property Name="SifreHash" Type="nvarchar" Nullable="false" MaxLength="255" />
   </EntityType>
   <EntityType Name="Musteriler">
     <Key>
@@ -110,7 +110,7 @@
           </Key>
           <Property Name="AdminID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="KullaniciAdi" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
-          <Property Name="Sifre" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <Property Name="SifreHash" Type="String" Nullable="false" MaxLength="255" Unicode="true" FixedLength="false" />
         </EntityType>
         <EntityType Name="Musteri">
           <Key>
@@ -186,7 +186,7 @@
         <MappingFragment StoreEntitySet="Adminler">
           <ScalarProperty Name="AdminID" ColumnName="AdminID" />
           <ScalarProperty Name="KullaniciAdi" ColumnName="KullaniciAdi" />
-          <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+          <ScalarProperty Name="SifreHash" ColumnName="SifreHash" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

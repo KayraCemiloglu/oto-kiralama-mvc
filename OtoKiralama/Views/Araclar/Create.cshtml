@@ -41,7 +41,7 @@
         </div>
         <div class="col-md-6 mb-3">
             <label class="form-label">Araç Fotoğrafı</label>
-            <input type="file" name="resim" class="form-control" accept="image/*" />
+            <input type="file" name="resim" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
             @Html.ValidationMessageFor(m => m.ResimYolu, "", new { @class = "text-danger" })
         </div>
     </div>

@@ -2,6 +2,8 @@
 
 ASP.NET MVC 5 ile hazırlanmış araç kiralama sitesi. Müşteriler araçlara bakıp kiralama talebi oluşturur, admin araçları, müşterileri ve kiralamaları yönetir.
 
+> Bu proje bir üniversite dersi kapsamında, öğrenmek amacıyla yapılmıştır. Gerçek bir işletmeye ait değildir.
+
 ## Özellikler
 
 **Müşteri**
@@ -46,17 +48,20 @@ Gerekenler: "ASP.NET and web development" bileşeniyle kurulmuş Visual Studio v
 | Klasör | İçeriği |
 |---|---|
 | `OtoKiralama/Controllers` | Sayfaların iş mantığı |
+| `OtoKiralama/Guvenlik` | Şifre ve fotoğraf kontrolleri |
 | `OtoKiralama/Models` | Entity Framework modeli ve SQL dosyaları |
 | `OtoKiralama/Views` | Razor sayfaları |
 | `OtoKiralama/Content`, `OtoKiralama/Scripts` | Stil, görsel ve JavaScript dosyaları |
 
-## Bilinen eksikler
+## Güvenlik
 
-- Admin şifresi veritabanında düz metin olarak tutuluyor.
-- Müşteri şifreleri tuzsuz SHA-256 ile saklanıyor, parola için tasarlanmış bir yöntem kullanılmalı.
-- Yüklenen araç fotoğraflarında dosya uzantısı kontrol edilmiyor.
+- Admin ve müşteri şifreleri düz metin olarak değil, her kayıt için farklı tuzla PBKDF2-SHA256 özeti olarak saklanır.
+- Araç fotoğraflarında uzantı, dosya içeriği ve boyut kontrol edilir. Yalnızca en fazla 3 MB'lık JPG, PNG ve WEBP kabul edilir, dosyaya rastgele bir ad verilir.
+- Form gönderimlerinde CSRF koruması (`ValidateAntiForgeryToken`) kullanılır.
 
-Bu eksikler giderilmeden internette yayınlanmamalıdır.
+Eski sürümün veritabanı bu sürümle uyumlu değildir. Tablolar kurulum adımlarındaki SQL dosyalarıyla yeniden oluşturulmalıdır.
+
+Örnek hesapların şifresi bilerek basit bırakılmıştır (`12345`). Proje internette yayınlanacaksa bu hesaplar kaldırılmalı, giriş denemelerine sınır konmalı ve HTTPS zorunlu tutulmalıdır.
 
 ## Proje hakkında
 

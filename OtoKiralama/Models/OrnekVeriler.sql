@@ -5,13 +5,13 @@ USE [OtoKiralamaDB];
 GO
 
 
-INSERT INTO dbo.Adminler (KullaniciAdi, Sifre)
-VALUES (N'admin', N'12345');
+INSERT INTO dbo.Adminler (KullaniciAdi, SifreHash)
+VALUES (N'admin', N'pbkdf2-sha256$600000$wLaq6vP08F5yjWCr+XgG+A==$LJH1OXZC6AcrO8+ehrzRn3mgsjzG0fYocEI7/dpAvGY=');
 
 
 INSERT INTO dbo.Musteriler (AdSoyad, Telefon, Eposta, SifreHash)
-VALUES (N'Ayşe Yılmaz', N'05321234567', N'ayse@mail.com', LOWER(CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', '12345'), 2))),
-       (N'Mehmet Demir', N'05339876543', N'mehmet@mail.com', LOWER(CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', '12345'), 2)));
+VALUES (N'Ayşe Yılmaz', N'05321234567', N'ayse@mail.com', N'pbkdf2-sha256$600000$Wjnt1GawaTE6NB5ecZ0WEQ==$lQB4Vw7Ajns/+89GV1QMgplDRLiIHUpfcT+3/sN07fg='),
+       (N'Mehmet Demir', N'05339876543', N'mehmet@mail.com', N'pbkdf2-sha256$600000$MCGdYEicjhbRqsp55D3WgA==$2H8mSk4h7IaKZUOIbyGNdgk2tLotoGgYod3kcxb3FTQ=');
 
 
 INSERT INTO dbo.Araclar (Marka, Model, Plaka, Yil, GunlukUcret, ResimYolu, Musait)
