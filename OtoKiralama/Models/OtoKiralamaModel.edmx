@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="OtoKiralamaModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="OtoKiralamaModelStoreContainer">
+    <EntitySet Name="Adminler" EntityType="OtoKiralamaModel.Store.Adminler" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Musteriler" EntityType="OtoKiralamaModel.Store.Musteriler" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Araclar" EntityType="OtoKiralamaModel.Store.Araclar" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Kiralamalar" EntityType="OtoKiralamaModel.Store.Kiralamalar" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="MusteriKiralama" Association="OtoKiralamaModel.Store.MusteriKiralama">
+      <End Role="Musteri" EntitySet="Musteriler" />
+      <End Role="Kiralama" EntitySet="Kiralamalar" />
+    </AssociationSet>
+    <AssociationSet Name="AracKiralama" Association="OtoKiralamaModel.Store.AracKiralama">
+      <End Role="Arac" EntitySet="Araclar" />
+      <End Role="Kiralama" EntitySet="Kiralamalar" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Adminler">
+    <Key>
+      <PropertyRef Name="AdminID" />
+    </Key>
+    <Property Name="AdminID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="KullaniciAdi" Type="nvarchar" Nullable="false" MaxLength="40" />
+    <Property Name="Sifre" Type="nvarchar" Nullable="false" MaxLength="40" />
+  </EntityType>
+  <EntityType Name="Musteriler">
+    <Key>
+      <PropertyRef Name="MusteriID" />
+    </Key>
+    <Property Name="MusteriID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AdSoyad" Type="nvarchar" Nullable="false" MaxLength="60" />
+    <Property Name="Telefon" Type="nvarchar" Nullable="false" MaxLength="15" />
+    <Property Name="Eposta" Type="nvarchar" Nullable="false" MaxLength="120" />
+    <Property Name="SifreHash" Type="nvarchar" Nullable="false" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Araclar">
+    <Key>
+      <PropertyRef Name="AracID" />
+    </Key>
+    <Property Name="AracID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Marka" Type="nvarchar" Nullable="false" MaxLength="40" />
+    <Property Name="Model" Type="nvarchar" Nullable="false" MaxLength="40" />
+    <Property Name="Plaka" Type="nvarchar" Nullable="false" MaxLength="15" />
+    <Property Name="Yil" Type="int" Nullable="false" />
+    <Property Name="GunlukUcret" Type="int" Nullable="false" />
+    <Property Name="ResimYolu" Type="nvarchar" Nullable="true" MaxLength="260" />
+    <Property Name="Musait" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Kiralamalar">
+    <Key>
+      <PropertyRef Name="KiralamaID" />
+    </Key>
+    <Property Name="KiralamaID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AlisTarihi" Type="datetime" Nullable="false" />
+    <Property Name="TeslimTarihi" Type="datetime" Nullable="false" />
+    <Property Name="ToplamUcret" Type="int" Nullable="false" />
+    <Property Name="Durum" Type="nvarchar" Nullable="false" MaxLength="20" />
+    <Property Name="MusteriID" Type="int" Nullable="false" />
+    <Property Name="AracID" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="MusteriKiralama">
+    <End Role="Musteri" Type="OtoKiralamaModel.Store.Musteriler" Multiplicity="1" />
+    <End Role="Kiralama" Type="OtoKiralamaModel.Store.Kiralamalar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Musteri">
+        <PropertyRef Name="MusteriID" />
+      </Principal>
+      <Dependent Role="Kiralama">
+        <PropertyRef Name="MusteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="AracKiralama">
+    <End Role="Arac" Type="OtoKiralamaModel.Store.Araclar" Multiplicity="1" />
+    <End Role="Kiralama" Type="OtoKiralamaModel.Store.Kiralamalar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Arac">
+        <PropertyRef Name="AracID" />
+      </Principal>
+      <Dependent Role="Kiralama">
+        <PropertyRef Name="AracID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="OtoKiralamaModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="OtoKiralamaEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Adminler" EntityType="OtoKiralamaModel.Admin" />
+          <EntitySet Name="Musteriler" EntityType="OtoKiralamaModel.Musteri" />
+          <EntitySet Name="Araclar" EntityType="OtoKiralamaModel.Arac" />
+          <EntitySet Name="Kiralamalar" EntityType="OtoKiralamaModel.Kiralama" />
+          <AssociationSet Name="MusteriKiralama" Association="OtoKiralamaModel.MusteriKiralama">
+            <End Role="Musteri" EntitySet="Musteriler" />
+            <End Role="Kiralama" EntitySet="Kiralamalar" />
+          </AssociationSet>
+          <AssociationSet Name="AracKiralama" Association="OtoKiralamaModel.AracKiralama">
+            <End Role="Arac" EntitySet="Araclar" />
+            <End Role="Kiralama" EntitySet="Kiralamalar" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="AdminID" />
+          </Key>
+          <Property Name="AdminID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KullaniciAdi" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <Property Name="Sifre" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Musteri">
+          <Key>
+            <PropertyRef Name="MusteriID" />
+          </Key>
+          <Property Name="MusteriID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" Nullable="false" MaxLength="60" Unicode="true" FixedLength="false" />
+          <Property Name="Telefon" Type="String" Nullable="false" MaxLength="15" Unicode="true" FixedLength="false" />
+          <Property Name="Eposta" Type="String" Nullable="false" MaxLength="120" Unicode="true" FixedLength="false" />
+          <Property Name="SifreHash" Type="String" Nullable="false" MaxLength="255" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Kiralamalar" Relationship="OtoKiralamaModel.MusteriKiralama" FromRole="Musteri" ToRole="Kiralama" />
+        </EntityType>
+        <EntityType Name="Arac">
+          <Key>
+            <PropertyRef Name="AracID" />
+          </Key>
+          <Property Name="AracID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Marka" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <Property Name="Model" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false" />
+          <Property Name="Plaka" Type="String" Nullable="false" MaxLength="15" Unicode="true" FixedLength="false" />
+          <Property Name="Yil" Type="Int32" Nullable="false" />
+          <Property Name="GunlukUcret" Type="Int32" Nullable="false" />
+          <Property Name="ResimYolu" Type="String" Nullable="true" MaxLength="260" Unicode="true" FixedLength="false" />
+          <Property Name="Musait" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Kiralamalar" Relationship="OtoKiralamaModel.AracKiralama" FromRole="Arac" ToRole="Kiralama" />
+        </EntityType>
+        <EntityType Name="Kiralama">
+          <Key>
+            <PropertyRef Name="KiralamaID" />
+          </Key>
+          <Property Name="KiralamaID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AlisTarihi" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TeslimTarihi" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ToplamUcret" Type="Int32" Nullable="false" />
+          <Property Name="Durum" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+          <Property Name="MusteriID" Type="Int32" Nullable="false" />
+          <Property Name="AracID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Musteri" Relationship="OtoKiralamaModel.MusteriKiralama" FromRole="Kiralama" ToRole="Musteri" />
+          <NavigationProperty Name="Arac" Relationship="OtoKiralamaModel.AracKiralama" FromRole="Kiralama" ToRole="Arac" />
+        </EntityType>
+        <Association Name="MusteriKiralama">
+          <End Type="OtoKiralamaModel.Musteri" Role="Musteri" Multiplicity="1" />
+          <End Type="OtoKiralamaModel.Kiralama" Role="Kiralama" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Musteri">
+              <PropertyRef Name="MusteriID" />
+            </Principal>
+            <Dependent Role="Kiralama">
+              <PropertyRef Name="MusteriID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AracKiralama">
+          <End Type="OtoKiralamaModel.Arac" Role="Arac" Multiplicity="1" />
+          <End Type="OtoKiralamaModel.Kiralama" Role="Kiralama" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Arac">
+              <PropertyRef Name="AracID" />
+            </Principal>
+            <Dependent Role="Kiralama">
+              <PropertyRef Name="AracID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="OtoKiralamaModelStoreContainer" CdmEntityContainer="OtoKiralamaEntities">
+    <EntitySetMapping Name="Adminler">
+      <EntityTypeMapping TypeName="IsTypeOf(OtoKiralamaModel.Admin)">
+        <MappingFragment StoreEntitySet="Adminler">
+          <ScalarProperty Name="AdminID" ColumnName="AdminID" />
+          <ScalarProperty Name="KullaniciAdi" ColumnName="KullaniciAdi" />
+          <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Musteriler">
+      <EntityTypeMapping TypeName="IsTypeOf(OtoKiralamaModel.Musteri)">
+        <MappingFragment StoreEntitySet="Musteriler">
+          <ScalarProperty Name="MusteriID" ColumnName="MusteriID" />
+          <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+          <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+          <ScalarProperty Name="Eposta" ColumnName="Eposta" />
+          <ScalarProperty Name="SifreHash" ColumnName="SifreHash" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Araclar">
+      <EntityTypeMapping TypeName="IsTypeOf(OtoKiralamaModel.Arac)">
+        <MappingFragment StoreEntitySet="Araclar">
+          <ScalarProperty Name="AracID" ColumnName="AracID" />
+          <ScalarProperty Name="Marka" ColumnName="Marka" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="Plaka" ColumnName="Plaka" />
+          <ScalarProperty Name="Yil" ColumnName="Yil" />
+          <ScalarProperty Name="GunlukUcret" ColumnName="GunlukUcret" />
+          <ScalarProperty Name="ResimYolu" ColumnName="ResimYolu" />
+          <ScalarProperty Name="Musait" ColumnName="Musait" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Kiralamalar">
+      <EntityTypeMapping TypeName="IsTypeOf(OtoKiralamaModel.Kiralama)">
+        <MappingFragment StoreEntitySet="Kiralamalar">
+          <ScalarProperty Name="KiralamaID" ColumnName="KiralamaID" />
+          <ScalarProperty Name="AlisTarihi" ColumnName="AlisTarihi" />
+          <ScalarProperty Name="TeslimTarihi" ColumnName="TeslimTarihi" />
+          <ScalarProperty Name="ToplamUcret" ColumnName="ToplamUcret" />
+          <ScalarProperty Name="Durum" ColumnName="Durum" />
+          <ScalarProperty Name="MusteriID" ColumnName="MusteriID" />
+          <ScalarProperty Name="AracID" ColumnName="AracID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="UseLegacyProvider" Value="False" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

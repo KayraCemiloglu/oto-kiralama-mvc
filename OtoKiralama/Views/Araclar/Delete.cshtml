@@ -1,0 +1,21 @@
+@model OtoKiralama.Models.Arac
+@{
+    ViewBag.Title = "Araç Sil";
+}
+
+<div class="card border-danger" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">Bu araç silinsin mi?</div>
+    <img src="@Url.Content(Model.ResimYolu ?? "~/Content/AracResimleri/resim-yok.png")" class="card-img-top arac-resim" alt="" />
+    <div class="card-body">
+        <p><b>Plaka:</b> @Model.Plaka</p>
+        <p><b>Araç:</b> @Model.Marka @Model.Model (@Model.Yil)</p>
+        <p><b>Günlük Ücret:</b> @Model.GunlukUcret TL</p>
+
+        @using (Html.BeginForm("Delete", "Araclar", new { id = Model.AracID }, FormMethod.Post, null))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger sil-btn">Evet, Sil</button>
+            @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

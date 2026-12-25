@@ -1,0 +1,45 @@
+@model OtoKiralama.Models.Kiralama
+@{
+    ViewBag.Title = "Araç Kirala";
+    var arac = (OtoKiralama.Models.Arac)ViewBag.Arac;
+}
+
+<h2>Araç Kirala</h2>
+
+<div class="row">
+    <div class="col-md-5 mb-3">
+        <div class="card">
+            <img src="@Url.Content(arac.ResimYolu ?? "~/Content/AracResimleri/resim-yok.png")" class="card-img-top arac-resim" alt="" />
+            <div class="card-body">
+                <h5>@arac.Marka @arac.Model</h5>
+                <p class="mb-1">Plaka: @arac.Plaka</p>
+                <p class="mb-1">Yıl: @arac.Yil</p>
+                <p class="fiyat mb-0">@arac.GunlukUcret TL / gün</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        @using (Html.BeginForm("Kirala", "Panel", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.AracID)
+            <input type="hidden" id="gunlukUcret" value="@arac.GunlukUcret" />
+
+            <div class="mb-3">
+                <label class="form-label">Alış Tarihi</label>
+                @Html.TextBoxFor(m => m.AlisTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                @Html.ValidationMessageFor(m => m.AlisTarihi, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Teslim Tarihi</label>
+                @Html.TextBoxFor(m => m.TeslimTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+                @Html.ValidationMessageFor(m => m.TeslimTarihi, "", new { @class = "text-danger" })
+            </div>
+
+            <p class="fw-bold" id="toplamUcret"></p>
+
+            <button type="submit" class="btn btn-success">Kiralama Talebi Gönder</button>
+            @Html.ActionLink("Vazgeç", "Index", "Home", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

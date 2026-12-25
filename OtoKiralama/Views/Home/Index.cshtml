@@ -1,0 +1,79 @@
+@model IEnumerable<OtoKiralama.Models.Arac>
+@{
+    ViewBag.Title = "Araçlar";
+    int? enFazla = ViewBag.EnFazlaUcret;
+}
+
+<div class="row">
+
+
+    <aside class="col-lg-3 col-xl-2 mb-4">
+        <div class="filtre-kutu">
+            <h5>Filtrele</h5>
+
+            @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+            {
+                <label class="form-label">Marka / Model</label>
+                <input type="text" name="arama" value="@ViewBag.Arama" class="form-control mb-3" placeholder="örn. Fiat" />
+
+                <label class="form-label">Günlük en fazla</label>
+                <select name="enFazlaUcret" class="form-select mb-3">
+                    <option value="">Farketmez</option>
+                    <option value="1000" @(enFazla == 1000 ? "selected" : "")>1000 TL</option>
+                    <option value="1500" @(enFazla == 1500 ? "selected" : "")>1500 TL</option>
+                    <option value="2000" @(enFazla == 2000 ? "selected" : "")>2000 TL</option>
+                </select>
+
+                <label class="form-label">Sıralama</label>
+                <select name="sirala" class="form-select mb-3">
+                    <option value="marka">Markaya göre</option>
+                    <option value="ucuz" @(ViewBag.Sirala == "ucuz" ? "selected" : "")>Önce en ucuz</option>
+                    <option value="pahali" @(ViewBag.Sirala == "pahali" ? "selected" : "")>Önce en pahalı</option>
+                    <option value="yeni" @(ViewBag.Sirala == "yeni" ? "selected" : "")>Önce en yeni model</option>
+                </select>
+
+                <button type="submit" class="btn btn-turuncu w-100 mb-2">Uygula</button>
+                @Html.ActionLink("Temizle", "Index", "Home", null, new { @class = "btn btn-outline-secondary w-100" })
+            }
+        </div>
+    </aside>
+
+
+    <section class="col-lg-9 col-xl-10">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="baslik mb-0">Kiralık Araçlar</h2>
+            <span class="text-muted">@Model.Count() araç bulundu</span>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">Aradığınız kriterlere uygun müsait araç yok.</div>
+        }
+
+        <div class="row">
+            @foreach (var a in Model)
+            {
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="arac-kart">
+                        <div class="arac-gorsel">
+                            <img src="@Url.Content(a.ResimYolu ?? "~/Content/AracResimleri/resim-yok.png")" alt="@a.Marka @a.Model" />
+                            <span class="fiyat-etiket">@a.GunlukUcret TL <small>/ gün</small></span>
+                        </div>
+                        <div class="arac-bilgi">
+                            <h5>@a.Marka @a.Model</h5>
+                            <div class="ozellikler">
+                                <span>Yıl: @a.Yil</span>
+                                <span>Plaka: @a.Plaka</span>
+                            </div>
+                            @if (Session["AdminID"] == null)
+                            {
+                                @Html.ActionLink("Hemen Kirala", "Kirala", "Panel", new { id = a.AracID }, new { @class = "btn btn-turuncu w-100 mt-2" })
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+</div>

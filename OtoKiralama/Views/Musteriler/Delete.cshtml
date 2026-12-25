@@ -1,0 +1,20 @@
+@model OtoKiralama.Models.Musteri
+@{
+    ViewBag.Title = "Kullanıcı Sil";
+}
+
+<div class="card border-danger" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">Bu kullanıcı silinsin mi?</div>
+    <div class="card-body">
+        <p><b>Ad Soyad:</b> @Model.AdSoyad</p>
+        <p><b>Telefon:</b> @Model.Telefon</p>
+        <p><b>E-posta:</b> @Model.Eposta</p>
+
+        @using (Html.BeginForm("Delete", "Musteriler", new { id = Model.MusteriID }, FormMethod.Post, null))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger sil-btn">Evet, Sil</button>
+            @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

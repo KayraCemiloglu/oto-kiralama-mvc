@@ -1,0 +1,33 @@
+@model OtoKiralama.Models.Musteri
+@{
+    ViewBag.Title = "Kullanıcı Düzenle";
+}
+
+<h2>Kullanıcı Düzenle</h2>
+
+@using (Html.BeginForm("Edit", "Musteriler", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.MusteriID)
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Ad Soyad</label>
+            @Html.TextBoxFor(m => m.AdSoyad, new { @class = "form-control", maxlength = "60" })
+            @Html.ValidationMessageFor(m => m.AdSoyad, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Telefon</label>
+            @Html.TextBoxFor(m => m.Telefon, new { @class = "form-control", maxlength = "15" })
+            @Html.ValidationMessageFor(m => m.Telefon, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">E-posta</label>
+            @Html.TextBoxFor(m => m.Eposta, new { @class = "form-control", maxlength = "120" })
+            @Html.ValidationMessageFor(m => m.Eposta, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Güncelle</button>
+    @Html.ActionLink("Geri", "Index", null, new { @class = "btn btn-secondary" })
+}

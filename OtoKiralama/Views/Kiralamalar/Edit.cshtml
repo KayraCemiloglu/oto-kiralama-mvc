@@ -1,0 +1,40 @@
+@model OtoKiralama.Models.Kiralama
+@{
+    ViewBag.Title = "Kiralama Düzenle";
+}
+
+<h2>Kiralama Düzenle</h2>
+
+@using (Html.BeginForm("Edit", "Kiralamalar", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.KiralamaID)
+    <input type="hidden" id="gunlukUcret" value="@Model.Arac.GunlukUcret" />
+
+    <p><b>Müşteri:</b> @Model.Musteri.AdSoyad</p>
+    <p><b>Araç:</b> @Model.Arac.Plaka - @Model.Arac.Marka @Model.Arac.Model (@Model.Arac.GunlukUcret TL / gün)</p>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Alış Tarihi</label>
+            @Html.TextBoxFor(m => m.AlisTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+            @Html.ValidationMessageFor(m => m.AlisTarihi, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Teslim Tarihi</label>
+            @Html.TextBoxFor(m => m.TeslimTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+            @Html.ValidationMessageFor(m => m.TeslimTarihi, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Durum</label>
+            @Html.DropDownListFor(m => m.Durum, (SelectList)ViewBag.Durumlar, new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.Durum, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <p class="fw-bold" id="toplamUcret"></p>
+    <p class="text-muted">Talebi onaylamak için durumu "Kirada", araç geri gelince "Teslim Edildi" yapın.</p>
+
+    <button type="submit" class="btn btn-warning">Güncelle</button>
+    @Html.ActionLink("Geri", "Index", null, new { @class = "btn btn-secondary" })
+}

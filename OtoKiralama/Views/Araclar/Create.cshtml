@@ -1,0 +1,51 @@
+@model OtoKiralama.Models.Arac
+@{
+    ViewBag.Title = "Yeni Araç";
+}
+
+<h2>Yeni Araç Ekle</h2>
+
+@using (Html.BeginForm("Create", "Araclar", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Marka</label>
+            @Html.TextBoxFor(m => m.Marka, new { @class = "form-control", maxlength = "40" })
+            @Html.ValidationMessageFor(m => m.Marka, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Model</label>
+            @Html.TextBoxFor(m => m.Model, new { @class = "form-control", maxlength = "40" })
+            @Html.ValidationMessageFor(m => m.Model, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Plaka</label>
+            @Html.TextBoxFor(m => m.Plaka, new { @class = "form-control", maxlength = "15" })
+            @Html.ValidationMessageFor(m => m.Plaka, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Yıl</label>
+            @Html.TextBoxFor(m => m.Yil, new { @class = "form-control", type = "number", required = "required" })
+            @Html.ValidationMessageFor(m => m.Yil, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Günlük Ücret (TL)</label>
+            @Html.TextBoxFor(m => m.GunlukUcret, new { @class = "form-control", type = "number", required = "required" })
+            @Html.ValidationMessageFor(m => m.GunlukUcret, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label d-block">Durum</label>
+            @Html.CheckBoxFor(m => m.Musait) Müsait
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Araç Fotoğrafı</label>
+            <input type="file" name="resim" class="form-control" accept="image/*" />
+            @Html.ValidationMessageFor(m => m.ResimYolu, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    @Html.ActionLink("Geri", "Index", null, new { @class = "btn btn-secondary" })
+}

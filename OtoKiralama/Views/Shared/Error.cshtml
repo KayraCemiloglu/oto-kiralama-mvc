@@ -1,0 +1,8 @@
+@{
+    ViewBag.Title = "Hata";
+}
+<div class="alert alert-danger">
+    <h4>Bir hata oluştu</h4>
+    <p class="mb-0">İşleminiz sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.</p>
+</div>
+@Html.ActionLink("Ana Sayfaya Dön", "Index", "Home", null, new { @class = "btn btn-primary" })

@@ -1,0 +1,61 @@
+@model IEnumerable<OtoKiralama.Models.Arac>
+@{
+    ViewBag.Title = "Araç Yönetimi";
+}
+
+<h2>Araç Yönetimi</h2>
+
+<p>@Html.ActionLink("+ Yeni Araç", "Create", null, new { @class = "btn btn-success" })</p>
+
+@using (Html.BeginForm("Index", "Araclar", FormMethod.Get))
+{
+    <div class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" name="arama" value="@ViewBag.Arama" class="form-control" placeholder="Plaka, marka veya model ara" />
+        </div>
+        <div class="col-md-3">
+            <select name="durum" class="form-select">
+                <option value="">Tüm araçlar</option>
+                <option value="musait" @(ViewBag.Durum == "musait" ? "selected" : "")>Müsait olanlar</option>
+                <option value="kirada" @(ViewBag.Durum == "kirada" ? "selected" : "")>Kirada olanlar</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Filtrele</button>
+            @Html.ActionLink("Temizle", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Resim</th>
+                <th>Plaka</th>
+                <th>Marka / Model</th>
+                <th>Yıl</th>
+                <th>Günlük Ücret</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td><img src="@Url.Content(a.ResimYolu ?? "~/Content/AracResimleri/resim-yok.png")" class="kucuk-resim" alt="" /></td>
+                    <td>@a.Plaka</td>
+                    <td>@a.Marka @a.Model</td>
+                    <td>@a.Yil</td>
+                    <td>@a.GunlukUcret TL</td>
+                    <td>@(a.Musait ? "Müsait" : "Kirada")</td>
+                    <td>
+                        @Html.ActionLink("Düzenle", "Edit", new { id = a.AracID }, new { @class = "btn btn-warning btn-sm" })
+                        @Html.ActionLink("Sil", "Delete", new { id = a.AracID }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

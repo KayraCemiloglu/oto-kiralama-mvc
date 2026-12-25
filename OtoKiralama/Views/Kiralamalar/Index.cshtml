@@ -1,0 +1,66 @@
+@model IEnumerable<OtoKiralama.Models.Kiralama>
+@{
+    ViewBag.Title = "Kiralamalar";
+}
+
+<h2>Kiralamalar</h2>
+
+<p>@Html.ActionLink("+ Yeni Kiralama", "Create", null, new { @class = "btn btn-success" })</p>
+
+@using (Html.BeginForm("Index", "Kiralamalar", FormMethod.Get))
+{
+    <div class="row g-2 mb-3">
+        <div class="col-md-4">
+            <select name="durum" class="form-select">
+                <option value="">Tüm durumlar</option>
+                <option value="Beklemede" @(ViewBag.Durum == "Beklemede" ? "selected" : "")>Beklemede</option>
+                <option value="Kirada" @(ViewBag.Durum == "Kirada" ? "selected" : "")>Kirada</option>
+                <option value="Teslim Edildi" @(ViewBag.Durum == "Teslim Edildi" ? "selected" : "")>Teslim Edildi</option>
+                <option value="İptal" @(ViewBag.Durum == "İptal" ? "selected" : "")>İptal</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Filtrele</button>
+            @Html.ActionLink("Temizle", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>No</th>
+                <th>Müşteri</th>
+                <th>Araç</th>
+                <th>Alış Tarihi</th>
+                <th>Teslim Tarihi</th>
+                <th>Toplam Ücret</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Model)
+            {
+                <tr>
+                    <td>@k.KiralamaID</td>
+                    <td>@k.Musteri.AdSoyad</td>
+                    <td>@k.Arac.Plaka - @k.Arac.Marka @k.Arac.Model</td>
+                    <td>@k.AlisTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@k.TeslimTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@k.ToplamUcret TL</td>
+                    <td>@k.Durum</td>
+                    <td>
+                        @Html.ActionLink("Düzenle", "Edit", new { id = k.KiralamaID }, new { @class = "btn btn-warning btn-sm" })
+                        @Html.ActionLink("Sil", "Delete", new { id = k.KiralamaID }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (!Model.Any())
+{
+    <p>Kayıt bulunamadı.</p>
+}

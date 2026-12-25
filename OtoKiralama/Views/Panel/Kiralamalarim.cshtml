@@ -1,0 +1,51 @@
+@model IEnumerable<OtoKiralama.Models.Kiralama>
+@{
+    ViewBag.Title = "Kiralamalarım";
+    var musteri = (OtoKiralama.Models.Musteri)ViewBag.Musteri;
+}
+
+<h2>Kiralamalarım</h2>
+
+<div class="card mb-4">
+    <div class="card-header">Bilgilerim</div>
+    <div class="card-body">
+        <p class="mb-1"><b>Ad Soyad:</b> @musteri.AdSoyad</p>
+        <p class="mb-1"><b>Telefon:</b> @musteri.Telefon</p>
+        <p class="mb-0"><b>E-posta:</b> @musteri.Eposta</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kiralamanız yok. @Html.ActionLink("Araçlara göz atın", "Index", "Home")</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Araç</th>
+                    <th>Plaka</th>
+                    <th>Alış Tarihi</th>
+                    <th>Teslim Tarihi</th>
+                    <th>Toplam Ücret</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var k in Model)
+                {
+                    <tr>
+                        <td>@k.Arac.Marka @k.Arac.Model</td>
+                        <td>@k.Arac.Plaka</td>
+                        <td>@k.AlisTarihi.ToString("dd.MM.yyyy")</td>
+                        <td>@k.TeslimTarihi.ToString("dd.MM.yyyy")</td>
+                        <td>@k.ToplamUcret TL</td>
+                        <td>@k.Durum</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Canımoğlu Oto Kiralama</title>
+    <link rel="icon" href="@Url.Content("~/Content/logo.svg")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+</head>
+<body>
+
+    <header class="ust-bar">
+        <div class="container-fluid d-flex flex-wrap align-items-center px-4 py-2">
+
+            <a class="logo-alan" href="@Url.Action("Index", "Home")">
+                <img src="@Url.Content("~/Content/logo.svg")" alt="Logo" class="logo" />
+                <span class="site-adi">
+                    Canımoğlu
+                    <small>OTO KİRALAMA</small>
+                </span>
+            </a>
+
+            <div class="slogan d-none d-lg-block">
+                <span>Aşk dolu yolculuklar için doğru tercih</span>
+                <img src="@Url.Content("~/Content/slogan.svg")" alt="" class="slogan-gorsel" />
+            </div>
+
+            <nav class="ust-menu ms-auto">
+                @if (Session["MusteriID"] != null)
+                {
+                    <span class="kullanici-adi">Hoş geldin, @Session["AdSoyad"]</span>
+                    @Html.ActionLink("Kiralamalarım", "Kiralamalarim", "Panel", null, new { @class = "menu-link" })
+                }
+                else if (Session["AdminID"] != null)
+                {
+                    <span class="kullanici-adi">Admin: @Session["AdminAdi"]</span>
+                }
+                else
+                {
+                    @Html.ActionLink("Kullanıcı Girişi", "Giris", "Hesap", null, new { @class = "menu-link" })
+                    @Html.ActionLink("Admin Girişi", "AdminGiris", "Hesap", null, new { @class = "menu-link" })
+                    @Html.ActionLink("Kayıt Ol", "Kayit", "Hesap", null, new { @class = "menu-link kayit-btn" })
+                }
+
+                @if (Session["MusteriID"] != null || Session["AdminID"] != null)
+                {
+                    using (Html.BeginForm("Cikis", "Hesap", FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="menu-link cikis-btn">Çıkış</button>
+                    }
+                }
+            </nav>
+        </div>
+
+        @if (Session["AdminID"] != null)
+        {
+
+            <div class="admin-menu px-4">
+                @Html.ActionLink("Araçlar (Vitrin)", "Index", "Home")
+                @Html.ActionLink("Rapor", "Rapor", "Kiralamalar")
+                @Html.ActionLink("Araç Yönetimi", "Index", "Araclar")
+                @Html.ActionLink("Kiralamalar", "Index", "Kiralamalar")
+                @Html.ActionLink("Kullanıcılar", "Index", "Musteriler")
+            </div>
+        }
+    </header>
+
+    <main class="container-fluid px-4 mt-4 sayfa">
+        @if (TempData["Mesaj"] != null)
+        {
+            <div class="alert alert-success">@TempData["Mesaj"]</div>
+        }
+        @if (TempData["Hata"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Hata"]</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="alt-bar">
+        <img src="@Url.Content("~/Content/logo.svg")" alt="" class="alt-logo" />
+        Canımoğlu Oto Kiralama · CIF205 Proje 10
+    </footer>
+
+    <script src="@Url.Content("~/Scripts/jquery.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
+</body>
+</html>

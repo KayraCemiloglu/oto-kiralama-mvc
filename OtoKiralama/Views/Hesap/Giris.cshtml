@@ -1,0 +1,29 @@
+@{
+    ViewBag.Title = "Giriş Yap";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-dark text-white">Müşteri Girişi</div>
+            <div class="card-body">
+                @using (Html.BeginForm("Giris", "Hesap", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        @Html.TextBox("eposta", (string)ViewBag.Eposta, new { @class = "form-control", type = "email" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Şifre</label>
+                        @Html.Password("sifre", null, new { @class = "form-control" })
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                }
+                <p class="mt-3 mb-0">Hesabınız yok mu? @Html.ActionLink("Kayıt Ol", "Kayit", "Hesap")</p>
+            </div>
+        </div>
+    </div>
+</div>

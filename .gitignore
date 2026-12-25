@@ -1,0 +1,15 @@
+# Visual Studio ve derleme dosyalari
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+
+# Veritabani
+*.mdf
+*.ldf
+
+# Yuklenen arac fotograflari
+OtoKiralama/Content/AracResimleri/*
+!OtoKiralama/Content/AracResimleri/resim-yok.png

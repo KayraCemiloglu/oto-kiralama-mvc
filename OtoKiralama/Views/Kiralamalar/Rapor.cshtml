@@ -1,0 +1,69 @@
+@model IEnumerable<OtoKiralama.Models.Kiralama>
+@{
+    ViewBag.Title = "Rapor";
+}
+
+<h2>Rapor</h2>
+
+<div class="row mb-4">
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@ViewBag.AracSayisi</h3>Toplam Araç</div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@ViewBag.MusaitSayisi</h3>Müsait Araç</div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@Model.Count()</h3>Kiradaki Araç</div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@ViewBag.MusteriSayisi</h3>Müşteri</div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@ViewBag.BekleyenSayisi</h3>Onay Bekleyen</div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg mb-3">
+        <div class="card rapor-kutu"><div class="card-body"><h3>@ViewBag.ToplamGelir</h3>Toplam Gelir (TL)</div></div>
+    </div>
+</div>
+
+@if (ViewBag.BekleyenSayisi > 0)
+{
+    <div class="alert alert-warning">
+        Onay bekleyen kiralama talepleri var.
+        @Html.ActionLink("Görüntüle", "Index", "Kiralamalar", new { durum = "Beklemede" }, null)
+    </div>
+}
+
+<h4>Kiradaki Araçlar</h4>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Plaka</th>
+                <th>Araç</th>
+                <th>Müşteri</th>
+                <th>Alış Tarihi</th>
+                <th>Teslim Tarihi</th>
+                <th>Toplam Ücret</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Model)
+            {
+                <tr class="@(k.TeslimTarihi < DateTime.Today ? "table-danger" : "")">
+                    <td>@k.Arac.Plaka</td>
+                    <td>@k.Arac.Marka @k.Arac.Model</td>
+                    <td>@k.Musteri.AdSoyad</td>
+                    <td>@k.AlisTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@k.TeslimTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@k.ToplamUcret TL</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (!Model.Any())
+{
+    <p>Şu an kirada araç yok.</p>
+}
+<small class="text-muted">Teslim tarihi geçmiş araçlar kırmızı gösterilir.</small>

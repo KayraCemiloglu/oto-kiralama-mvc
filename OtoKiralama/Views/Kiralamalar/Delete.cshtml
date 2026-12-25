@@ -1,0 +1,22 @@
+@model OtoKiralama.Models.Kiralama
+@{
+    ViewBag.Title = "Kiralama Sil";
+}
+
+<div class="card border-danger" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">Bu kiralama silinsin mi?</div>
+    <div class="card-body">
+        <p><b>Müşteri:</b> @Model.Musteri.AdSoyad</p>
+        <p><b>Araç:</b> @Model.Arac.Plaka - @Model.Arac.Marka @Model.Arac.Model</p>
+        <p><b>Tarih:</b> @Model.AlisTarihi.ToString("dd.MM.yyyy") - @Model.TeslimTarihi.ToString("dd.MM.yyyy")</p>
+        <p><b>Toplam Ücret:</b> @Model.ToplamUcret TL</p>
+        <p><b>Durum:</b> @Model.Durum</p>
+
+        @using (Html.BeginForm("Delete", "Kiralamalar", new { id = Model.KiralamaID }, FormMethod.Post, null))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger sil-btn">Evet, Sil</button>
+            @Html.ActionLink("Vazgeç", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>

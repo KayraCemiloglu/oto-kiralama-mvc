@@ -1,0 +1,38 @@
+@model OtoKiralama.Models.Kiralama
+@{
+    ViewBag.Title = "Yeni Kiralama";
+}
+
+<h2>Yeni Kiralama</h2>
+
+@using (Html.BeginForm("Create", "Kiralamalar", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Müşteri</label>
+            @Html.DropDownListFor(m => m.MusteriID, (SelectList)ViewBag.Musteriler, "Müşteri seçiniz", new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.MusteriID, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Araç (sadece müsait araçlar)</label>
+            @Html.DropDownListFor(m => m.AracID, (SelectList)ViewBag.Araclar, "Araç seçiniz", new { @class = "form-select" })
+            @Html.ValidationMessageFor(m => m.AracID, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Alış Tarihi</label>
+            @Html.TextBoxFor(m => m.AlisTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+            @Html.ValidationMessageFor(m => m.AlisTarihi, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Teslim Tarihi</label>
+            @Html.TextBoxFor(m => m.TeslimTarihi, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+            @Html.ValidationMessageFor(m => m.TeslimTarihi, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <p class="text-muted">Toplam ücret kaydederken hesaplanır: gün sayısı x günlük ücret. Kiralama "Kirada" olarak eklenir.</p>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    @Html.ActionLink("Geri", "Index", null, new { @class = "btn btn-secondary" })
+}

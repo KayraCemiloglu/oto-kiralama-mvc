@@ -1,0 +1,317 @@
+
+
+
+body {
+    background-color: #f3f5f9;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.sayfa {
+    min-height: 75vh;
+}
+
+
+.ust-bar {
+    background-color: #0f1f3d;
+    border-bottom: 4px solid #f59e0b;
+}
+
+.logo-alan {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    width: 54px;
+    height: 54px;
+    margin-right: 10px;
+}
+
+.site-adi {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.site-adi small {
+    display: block;
+    color: #f59e0b;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 4px;
+}
+
+
+.slogan {
+    flex: 1;
+    margin: 0 25px;
+    text-align: center;
+}
+
+.slogan span {
+    display: block;
+    color: #ffd36b;
+    font-style: italic;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.slogan-gorsel {
+    width: 100%;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+
+.ust-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-link {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: none;
+    font-size: 15px;
+}
+
+.menu-link:hover {
+    color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.kayit-btn {
+    background-color: #f59e0b;
+    color: #0f1f3d;
+    font-weight: bold;
+}
+
+.kayit-btn:hover {
+    background-color: #ffffff;
+    color: #0f1f3d;
+}
+
+.cikis-btn {
+    border-color: #6b7a99;
+}
+
+.kullanici-adi {
+    color: #f59e0b;
+    margin-right: 6px;
+}
+
+
+.admin-menu {
+    background-color: #1a2d52;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.admin-menu a {
+    color: #c9d3e6;
+    text-decoration: none;
+    margin-right: 22px;
+    font-size: 14px;
+}
+
+.admin-menu a:hover {
+    color: #f59e0b;
+}
+
+
+.filtre-kutu {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    border-top: 4px solid #f59e0b;
+    box-shadow: 0 2px 8px rgba(15, 31, 61, 0.08);
+    position: sticky;
+    top: 15px;
+}
+
+.filtre-kutu h5 {
+    color: #0f1f3d;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.filtre-kutu .form-label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 3px;
+}
+
+
+.baslik {
+    color: #0f1f3d;
+    font-weight: bold;
+}
+
+.arac-kart {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 2px 8px rgba(15, 31, 61, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.arac-kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(15, 31, 61, 0.18);
+}
+
+
+.arac-gorsel {
+    position: relative;
+}
+
+.arac-gorsel img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #f59e0b;
+}
+
+.fiyat-etiket {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    background-color: #0f1f3d;
+    color: #f59e0b;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+.fiyat-etiket small {
+    color: #ffffff;
+    font-weight: normal;
+}
+
+
+.arac-bilgi {
+    padding: 14px 16px 16px 16px;
+}
+
+.arac-bilgi h5 {
+    color: #0f1f3d;
+    font-weight: bold;
+}
+
+.ozellikler span {
+    display: inline-block;
+    background-color: #f3f5f9;
+    color: #555;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-right: 4px;
+}
+
+
+.btn-turuncu {
+    background-color: #f59e0b;
+    color: #0f1f3d;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-turuncu:hover {
+    background-color: #0f1f3d;
+    color: #f59e0b;
+}
+
+
+.card-header.bg-dark,
+.table-dark th {
+    background-color: #0f1f3d !important;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #0f1f3d;
+}
+
+
+.arac-resim {
+    height: 200px;
+    object-fit: cover;
+}
+
+.fiyat {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f59e0b;
+}
+
+
+.kucuk-resim {
+    width: 80px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+.onizleme {
+    max-width: 250px;
+    border-radius: 4px;
+}
+
+
+.rapor-kutu {
+    text-align: center;
+    border-left: 5px solid #f59e0b;
+}
+
+.rapor-kutu h3 {
+    color: #0f1f3d;
+    margin-bottom: 0;
+}
+
+
+.input-validation-error {
+    border-color: #dc3545;
+}
+
+
+.alt-bar {
+    background-color: #0f1f3d;
+    color: #c9d3e6;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+.alt-logo {
+    width: 28px;
+    height: 28px;
+    margin-right: 6px;
+}
+
+
+@media (max-width: 576px) {
+    .site-adi {
+        font-size: 21px;
+    }
+
+    .ust-menu {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .arac-gorsel img {
+        height: 170px;
+    }
+}
